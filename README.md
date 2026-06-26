@@ -1,63 +1,134 @@
-# 📈 StockML — LSTM-Powered Stock Market Analyzer
+# 📈 StockML — LSTM Stock Market Analyzer with Live Data
 
-> Real technical analysis · ML price prediction · Live-updating prices · Paper trading · Risk metrics
+> Real OHLCV data · WebSocket streaming · ML predictions · Risk metrics · News & Fundamentals · Paper Trading
 
 [![Deploy](https://github.com/berasankhadeep20-lang/Stock-market-ml/actions/workflows/deploy.yml/badge.svg)](https://github.com/berasankhadeep20-lang/Stock-market-ml/actions/workflows/deploy.yml)
-[![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-00FF94?style=flat&logo=github)](https://berasankhadeep20-lang.github.io/Stock-market-ml/)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-GitHub_Pages-00FFA3?style=flat&logo=github)](https://berasankhadeep20-lang.github.io/Stock-market-ml/)
 
-**Live at:** https://berasankhadeep20-lang.github.io/Stock-market-ml/
-
----
-
-## 🚀 Overview
-
-StockML is a full-stack (frontend-only, static-deployable) stock market analytics platform combining classical technical analysis with an LSTM-inspired machine learning prediction engine. Built to look and feel like a professional trading terminal — dark, data-dense, and real-time.
-
-Stocks covered: **AAPL · NVDA · TSLA · MSFT · AMZN · KO · JPM · DIS**
+**🌐 Live:** https://berasankhadeep20-lang.github.io/Stock-market-ml/
 
 ---
 
-## ✨ Features
+## ✨ New in v2 — What's Changed
+
+| Feature | v1 (Simulation) | v2 (Live) |
+|---------|----------------|-----------|
+| Price data | Seeded PRNG | **Finnhub REST API** (real OHLCV) |
+| Live prices | setInterval mock | **Finnhub WebSocket** (real trades) |
+| News | None | **Real company + market news** |
+| Fundamentals | None | **P/E, EPS, ROE, market cap, 52W range** |
+| Earnings | None | **Last 4 quarters with surprise %** |
+| Insider data | None | **MSPR sentiment (6 months)** |
+| Design | Dark terminal | **Premium glassmorphism + neon glows** |
+| API mode badge | None | **LIVE / SIMULATED / WS status** |
+| Fallback | — | **Auto-sim if no key provided** |
+
+---
+
+## 🚀 Stocks Covered
+
+`AAPL` · `NVDA` · `TSLA` · `MSFT` · `AMZN` · `KO` · `JPM` · `DIS`
+
+---
+
+## ✨ Full Feature List
 
 ### 📊 Live Price Engine
-- Tick-by-tick price updates every 3 seconds using GARCH-like volatility clustering
-- Scrolling ticker tape with real-time price & percentage change
-- Market status indicator (Open / Pre-Market / After-Hours / Closed) based on NYSE hours
-- Flash-on-update price display
+- **Real WebSocket streaming** via Finnhub (170ms latency, up to 50 symbols free)
+- REST quote polling every 30s as backup (O/H/L/Close/PrevClose/Change%)
+- Flash-on-update hero price card (green flash for up, red for down)
+- NYSE market status (Open / Pre-Market / After-Hours / Closed) in ET
+- Live scrolling ticker tape with left/right fade edges
+- Auto-fallback to GARCH simulation if no API key
 
 ### 🤖 ML Prediction (LSTM-Inspired)
-- Weighted feature model simulating a trained LSTM with attention mechanism:
-  - 5-day rolling momentum signal
-  - RSI mean-reversion signal
-  - MACD crossover signal
-  - Bollinger Band position signal
-  - Volume anomaly signal
-- **Strong Buy / Buy / Hold / Sell / Strong Sell** with confidence %
-- 5-day price forecast with uncertainty bands (σ × √t)
-- Training metrics: loss curves, accuracy, lookback window
-- Feature importance bar chart showing gradient descent weights
-- "Retrain Model" button that animates 150-epoch training and updates predictions
+- Weighted sigmoid model over 5 technical features (momentum, RSI, MACD, BB position, volume)
+- **Strong Buy / Buy / Hold / Sell / Strong Sell** with confidence % arc gauge
+- **5-day price forecast** with upper/lower uncertainty bands (σ × √t)
+- Feature importance bar chart (gradient descent weights visualised)
+- Animated 150-epoch retraining simulation with live loss readout
+- Training metrics: train loss, val loss, accuracy, lookback window
 
-### 📉 Technical Indicators
-- Price chart (1W / 1M / 3M / 6M / 1Y) with Brush zoom
-- Overlays: Bollinger Bands (SMA 20 ± 2σ), EMA 12/26, SMA 20/50
-- RSI (14) with overbought/oversold zones
-- MACD (12, 26, 9) with colour-coded histogram
-- Volume vs 20-day average, with high-volume bars highlighted in gold
+### 📉 Technical Chart
+- Area chart with **1W / 1M / 3M / 6M / 1Y** range + Brush zoom
+- **Bollinger Bands** (SMA 20 ± 2σ), **EMA 12/26**, **SMA 20/50** overlays
+- Sub-charts: **RSI (14)** · **MACD (12,26,9)** · **Volume vs 20d avg**
+- High-volume bars highlighted in gold
 
-### ⚠️ Risk Metrics
-- **Danger Score (0–100):** composite of beta, VaR, max drawdown, annual vol
-- Animated arc gauge (green / amber / red)
-- Annual return & volatility (annualised from daily returns)
-- Sharpe Ratio (risk-free 5%) and Sortino Ratio
-- VaR 95%, VaR 99%, CVaR 95% via historical simulation
+### 📰 News & Fundamentals (NEW)
+- Real company-specific news (last 7 days) via Finnhub, with sentiment badges
+- General market news feed
+- **Earnings history** — last 4 quarters with actual EPS, estimate, surprise %
+- **Insider sentiment** — Monthly Share Purchase Ratio (MSPR) bar chart
+- **Fundamentals card** — market cap, P/E, EPS, beta, ROE, ROA, debt/equity, current ratio
+- **52-week range** slider with current price position
+- Company logo + website link
+
+### ⚠️ Risk Engine
+- **Danger Score (0–100)** — animated SVG arc gauge (green/amber/red)
+- Annual return & volatility (annualised from 252 daily returns)
+- **Sharpe Ratio** (risk-free 5%) and **Sortino Ratio**
+- **VaR 95%, VaR 99%, CVaR 95%** via historical simulation
 - Max Drawdown (1-year rolling), Beta vs S&P 500
 
 ### 💼 Paper Trading Portfolio
-- Starter portfolio with BUY/SELL order entry
-- Real-time P&L per holding (unrealised gain/loss + %)
+- BUY / SELL order entry with live market price pre-fill
+- Average cost tracking across multiple buys
+- Real-time unrealised P&L per holding ($ + %)
 - Portfolio total value, cost basis, overall P&L
-- Order history with FILLED status
+- Order history (last 10 trades with FILLED status)
+
+### 🎨 Visual Design (v2)
+- **Glassmorphism cards** with backdrop blur
+- **Neon glow text** (green/blue/red) with CSS text-shadow
+- **Animated gradient border** on selected elements (CSS @property)
+- **Grid dot background** on main canvas
+- **Skeleton loaders** while API data fetches
+- **Card hover lift** (translateY + shadow)
+- Price flash animations on tick update
+- Space Grotesk + JetBrains Mono typography
+- API mode badge (LIVE / SIMULATED), WebSocket status indicator
+
+---
+
+## 🛠️ Setup
+
+### Prerequisites
+- Node.js ≥ 18, npm ≥ 9
+- Finnhub free account: [finnhub.io](https://finnhub.io) (no credit card)
+
+### 1. Clone & install
+```bash
+git clone https://github.com/berasankhadeep20-lang/Stock-market-ml.git
+cd Stock-market-ml
+npm install
+```
+
+### 2. Add your API key
+```bash
+cp .env.example .env
+# Edit .env and set:
+# VITE_FINNHUB_KEY=your_key_here
+```
+
+### 3. Run
+```bash
+npm run dev
+# → http://localhost:5173/Stock-market-ml/
+```
+
+> **No key?** The app runs in full simulation mode automatically — all charts, ML predictions, and risk metrics still work, just with simulated prices.
+
+---
+
+## 🚢 Deploy to GitHub Pages
+
+### Automatic (push to main → auto-deploy)
+1. Push to `main`
+2. Go to **Settings → Pages → Source → GitHub Actions**
+3. Live at `https://berasankhadeep20-lang.github.io/Stock-market-ml/`
+
+> ⚠️ For GitHub Pages: the Finnhub API key is embedded in the JS bundle. For a public repo, consider using a backend proxy or Cloudflare Worker to protect the key in production.
 
 ---
 
@@ -65,118 +136,70 @@ Stocks covered: **AAPL · NVDA · TSLA · MSFT · AMZN · KO · JPM · DIS**
 
 ```
 src/
-├── utils/mlEngine.js          # Price sim, indicators, LSTM model, risk
-├── hooks/useStockData.js      # React hook: wires live engine + ML
+├── utils/
+│   ├── mlEngine.js        # GARCH sim, all indicators, LSTM model, VaR, Sharpe
+│   └── finnhubApi.js      # Finnhub REST (quotes, candles, profile, news, earnings)
+│                          # + FinnhubWebSocket class
+├── hooks/
+│   └── useStockData.js    # Orchestrates live API + sim fallback + ML
 └── components/
-    ├── Header.jsx             # Nav, market status, tab switcher
-    ├── TickerTape.jsx         # Scrolling live price strip
-    ├── StockSelector.jsx      # Stock list with ML signal + risk bar
-    ├── MarketOverview.jsx     # Top gainers/losers/buy signals
-    ├── PriceChart.jsx         # Area chart + overlays + Brush
-    ├── IndicatorPanel.jsx     # RSI + MACD + Volume
-    ├── MLPredictionPanel.jsx  # Forecast, confidence, training metrics
-    ├── RiskPanel.jsx          # Danger meter, VaR, Sharpe, drawdown
-    └── PortfolioPanel.jsx     # Holdings, order entry, order history
-```
-
-### ML Engine Algorithms
-
-| Component | Method |
-|-----------|--------|
-| Historical data | Seeded PRNG (Mulberry32) + GARCH(1,1)-like vol clustering |
-| RSI | Wilder's method, 14-period |
-| MACD | EMA(12) − EMA(26), signal = EMA(9) |
-| Bollinger Bands | SMA(20) ± 2 × rolling σ |
-| VaR | Historical simulation on 1Y daily returns |
-| LSTM signal | Weighted sigmoid over 5 technical features |
-| Forecast bands | σ_daily × √t (option-theory uncertainty scaling) |
-
----
-
-## 🛠️ Local Setup
-
-### Prerequisites
-
-- Node.js ≥ 18
-- npm ≥ 9
-
-### Steps
-
-```bash
-# Clone
-git clone https://github.com/berasankhadeep20-lang/Stock-market-ml.git
-cd Stock-market-ml
-
-# Install
-npm install
-
-# Dev server
-npm run dev
-# Opens at http://localhost:5173/Stock-market-ml/
-
-# Production build
-npm run build
-
-# Preview build
-npm run preview
-# Opens at http://localhost:4173/Stock-market-ml/
+    ├── Header.jsx          # Nav, market status, API/WS badges
+    ├── TickerTape.jsx      # Scrolling live strip with fade edges
+    ├── SetupBanner.jsx     # Collapsible API key setup guide
+    ├── HeroPrice.jsx       # Flash-on-update price hero with O/H/L/PC
+    ├── StockSelector.jsx   # Sidebar with live dot, signal badge, risk bar
+    ├── MarketOverview.jsx  # Top gainers/losers/ML signals
+    ├── PriceChart.jsx      # Area + overlays + Brush
+    ├── IndicatorPanel.jsx  # RSI + MACD + Volume
+    ├── FundamentalsCard.jsx# Company profile, ratios, 52W range
+    ├── MLPredictionPanel.jsx # Forecast, confidence arc, feature weights
+    ├── RiskPanel.jsx       # Danger arc, VaR table, drawdown
+    ├── NewsPanel.jsx       # News / Market news / Earnings / Insider tabs
+    └── PortfolioPanel.jsx  # Paper trading: orders, holdings, P&L
 ```
 
 ---
 
-## 🚢 Deploy to GitHub Pages
+## 🔑 Finnhub API Endpoints Used
 
-### Automatic via GitHub Actions (recommended)
+| Endpoint | Data |
+|----------|------|
+| `/quote` | Real-time price, O/H/L, prev close, change% |
+| `/stock/candle` | OHLCV history (daily, up to 1 year) |
+| `/stock/profile2` | Company name, logo, exchange, website |
+| `/stock/metric` | P/E, EPS, beta, ROE, ROA, 52W H/L, market cap |
+| `/company-news` | Last 7 days of news with sentiment |
+| `/news` | General market news |
+| `/stock/earnings` | Last 4 EPS quarters with surprise % |
+| `/stock/insider-sentiment` | MSPR insider buy/sell ratio |
+| `wss://ws.finnhub.io` | Real-time WebSocket trade stream |
 
-1. Push code to the `main` branch
-2. Go to **Settings → Pages → Source → GitHub Actions**
-3. The workflow at `.github/workflows/deploy.yml` triggers automatically
-4. Live at: `https://berasankhadeep20-lang.github.io/Stock-market-ml/`
-
-### Manual fallback
-
-```bash
-npm run build
-npx gh-pages -d dist
-```
-
----
-
-## 🔌 Upgrading to Real Data
-
-The frontend uses a deterministic simulation engine for static GitHub Pages deployment. To plug in real market data:
-
-| Source | Integration |
-|--------|-------------|
-| Yahoo Finance | Python yfinance → FastAPI → REST endpoint |
-| Alpha Vantage | Free tier API key → fetch() from React |
-| Twelve Data | 800 req/day free, real OHLCV + indicators |
-| Polygon.io | WebSocket for live tick data |
-| Real LSTM | Train in PyTorch → export ONNX → load via onnxruntime-web |
+**Free tier limits:** 60 REST calls/min · WebSocket up to 50 symbols
 
 ---
 
 ## 📦 Tech Stack
 
-| Layer | Tool |
-|-------|------|
-| Framework | React 18 + Vite 6 |
-| Styling | Tailwind CSS v4 |
-| Charts | Recharts |
-| Icons | Lucide React |
-| ML Engine | Vanilla JS (seeded PRNG + weighted sigmoid) |
-| Deployment | GitHub Pages + GitHub Actions |
-| Fonts | Space Grotesk + JetBrains Mono |
+| | |
+|--|--|
+| React 18 + Vite 6 | Framework |
+| Tailwind CSS v4 | Styling |
+| Recharts | Charts |
+| Framer Motion | Animations |
+| Lucide React | Icons |
+| Finnhub API | Live data |
+| GitHub Actions | CI/CD |
+| Space Grotesk + JetBrains Mono | Typography |
 
 ---
 
 ## ⚠️ Disclaimer
 
-Educational and research purposes only. ML predictions and risk metrics are simulated and **do not constitute financial advice**. Do not use this for real trading decisions.
+Educational project only. Not financial advice. Do not use for real trading decisions.
 
 ---
 
 ## 👨‍💻 Author
 
-**Sankhadeep Bera (Ronnie)** · BS-MS Student, IISER Kolkata  
+**Sankhadeep Bera (Ronnie)** · BS-MS, IISER Kolkata  
 [GitHub](https://github.com/berasankhadeep20-lang) · [Portfolio](https://berasankhadeep20-lang.github.io)
