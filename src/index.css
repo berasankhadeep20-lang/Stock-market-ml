@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #050A0F;
+  --bg-secondary: #0A1628;
+  --bg-card: #0D1F38;
+  --bg-card-hover: #112440;
+  --accent-green: #00FF94;
+  --accent-red: #FF3B5C;
+  --accent-blue: #4D9FFF;
+  --accent-gold: #FFB800;
+  --accent-purple: #9D4EDD;
+  --text-primary: #E8F4FD;
+  --text-secondary: #7A9BBF;
+  --text-muted: #3D5A78;
+  --border: #1A3050;
+  --border-bright: #2A4A6B;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+.mono { font-family: 'JetBrains Mono', monospace; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+.glow-green { box-shadow: 0 0 20px rgba(0,255,148,0.15); }
+.glow-red { box-shadow: 0 0 20px rgba(255,59,92,0.15); }
+.glow-blue { box-shadow: 0 0 20px rgba(77,159,255,0.15); }
+
+@keyframes pulse-green { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+@keyframes ticker-scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+@keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+.live-pulse { animation: pulse-green 1.5s ease-in-out infinite; }
+.ticker-animate { animation: ticker-scroll 40s linear infinite; }
+.spin-slow { animation: spin-slow 8s linear infinite; }
+.fade-in-up { animation: fadeInUp 0.4s ease-out forwards; }
+
+.glass {
+  background: rgba(13, 31, 56, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(42, 74, 107, 0.5);
+}
